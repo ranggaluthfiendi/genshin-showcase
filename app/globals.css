@@ -1,26 +1,506 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-bg-secondary: var(--theme-bg-secondary);
+  --color-theme-card: var(--theme-card);
+  --color-theme-hover: var(--theme-hover);
+  --color-theme-overlay: var(--theme-overlay);
+  --color-theme-text: var(--theme-text);
+  --color-theme-text-secondary: var(--theme-text-secondary);
+  --color-theme-text-muted: var(--theme-text-muted);
+  --color-theme-border: var(--theme-border);
+  --color-theme-border-light: var(--theme-border-light);
+  --color-theme-border-hover: var(--theme-border-hover);
+  --color-theme-icon: var(--theme-icon);
+  --color-theme-glow: var(--theme-glow);
+  --color-genshin-accent: var(--genshin-accent);
+  --color-genshin-accent-soft: var(--genshin-accent-soft);
+  --color-genshin-gold: var(--genshin-gold);
+  --color-genshin-border: var(--genshin-border);
+  --font-sans: var(--font-lexend);
+  --font-heading: var(--font-new-rocker);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+[data-theme="light"] {
+  --background: #f7f1e6;
+  --foreground: #2a2015;
+  --theme-bg: #f7f1e6;
+  --theme-bg-secondary: #ece2cc;
+  --theme-card: rgba(169, 113, 46, 0.05);
+  --theme-hover: rgba(169, 113, 46, 0.09);
+  --theme-overlay: rgba(255, 253, 247, 0.72);
+  --theme-text: #2a2015;
+  --theme-text-secondary: #5b4a33;
+  --theme-text-muted: #8d7a5d;
+  --theme-border: rgba(169, 113, 46, 0.24);
+  --theme-border-light: rgba(169, 113, 46, 0.12);
+  --theme-border-hover: rgba(169, 113, 46, 0.5);
+  --theme-icon: rgba(42, 32, 21, 0.7);
+  --theme-glow: rgba(169, 113, 46, 0.35);
+  --genshin-accent: #a9712e;
+  --genshin-accent-soft: rgba(169, 113, 46, 0.12);
+  --genshin-gold: #c08a35;
+  --genshin-border: rgba(169, 113, 46, 0.5);
+}
+
+[data-theme="dark"],
+.dark {
+  --background: #0a1428;
+  --foreground: #ece9e0;
+  --theme-bg: #0a1428;
+  --theme-bg-secondary: #101d3a;
+  --theme-card: rgba(255, 255, 255, 0.03);
+  --theme-hover: rgba(255, 255, 255, 0.07);
+  --theme-overlay: rgba(6, 12, 28, 0.66);
+  --theme-text: #ece9e0;
+  --theme-text-secondary: #a9b3c9;
+  --theme-text-muted: #6d7890;
+  --theme-border: rgba(255, 255, 255, 0.1);
+  --theme-border-light: rgba(255, 255, 255, 0.05);
+  --theme-border-hover: rgba(244, 205, 104, 0.42);
+  --theme-icon: rgba(255, 255, 255, 0.75);
+  --theme-glow: rgba(244, 205, 104, 0.35);
+  --genshin-accent: #f4cd68;
+  --genshin-accent-soft: rgba(244, 205, 104, 0.14);
+  --genshin-gold: #f4cd68;
+  --genshin-border: rgba(244, 205, 104, 0.38);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 body {
+  min-height: 100dvh;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--theme-text);
+  font-family: var(--font-lexend), sans-serif;
+  overflow-x: clip;
+}
+
+* {
+  border-color: var(--theme-border);
+}
+
+.font-heading {
+  font-family: var(--font-new-rocker), serif;
+}
+
+/* ===== Genshin starfield ===== */
+.genshin-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.genshin-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      1200px 500px at 80% -10%,
+      var(--genshin-accent-soft),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at -10% 110%,
+      var(--genshin-accent-soft),
+      transparent 55%
+    ),
+    radial-gradient(
+      700px 700px at 50% 120%,
+      var(--theme-bg-secondary),
+      transparent 70%
+    );
+}
+
+.genshin-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 70%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 60% 20%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1px 1px at 80% 50%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 90%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 80%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 10%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1px 1px at 10% 60%, var(--theme-text) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 50% 45%, var(--theme-text) 50%, transparent 51%);
+  background-size: 550px 550px;
+}
+
+[data-theme="light"] .genshin-bg::after {
+  opacity: 0.35;
+}
+
+/* ===== Genshin UI kit ===== */
+
+@layer components {
+
+/* Gilded frame with ornamental gold corners */
+.genshin-frame {
+  position: relative;
+  border: 1px solid var(--genshin-border);
+}
+
+.genshin-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0.9;
+  background-image:
+    linear-gradient(90deg, var(--genshin-gold), var(--genshin-gold)) left 0 top 0 / 20px 2px,
+    linear-gradient(180deg, var(--genshin-gold), var(--genshin-gold)) left 0 top 0 / 2px 20px,
+    linear-gradient(270deg, var(--genshin-gold), var(--genshin-gold)) right 0 top 0 / 20px 2px,
+    linear-gradient(180deg, var(--genshin-gold), var(--genshin-gold)) right 0 top 0 / 2px 20px,
+    linear-gradient(90deg, var(--genshin-gold), var(--genshin-gold)) left 0 bottom 0 / 20px 2px,
+    linear-gradient(0deg, var(--genshin-gold), var(--genshin-gold)) left 0 bottom 0 / 2px 20px,
+    linear-gradient(270deg, var(--genshin-gold), var(--genshin-gold)) right 0 bottom 0 / 20px 2px,
+    linear-gradient(0deg, var(--genshin-gold), var(--genshin-gold)) right 0 bottom 0 / 2px 20px;
+  background-repeat: no-repeat;
+}
+
+/* Gold gradient text (signature Genshin logotype feel) */
+.genshin-gold-text {
+  background: linear-gradient(180deg, #fff3cd 0%, var(--genshin-gold) 50%, #b07d1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold CTA button */
+.genshin-btn {
+  position: relative;
+  background: linear-gradient(180deg, #ffe9ad, var(--genshin-gold) 55%, #b98a2a);
+  color: #241a06;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 12px rgba(244, 205, 104, 0.22);
+  transition: filter 0.3s, box-shadow 0.3s, transform 0.15s;
+}
+
+.genshin-btn:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 20px rgba(244, 205, 104, 0.45);
+}
+
+.genshin-btn:active {
+  transform: translateY(1px);
+}
+
+/* Element diamond (rotated square motif) */
+.genshin-diamond {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: 1px solid var(--genshin-gold);
+  background: linear-gradient(135deg, rgba(244, 205, 104, 0.55), rgba(244, 205, 104, 0.05));
+  box-shadow: 0 0 8px rgba(244, 205, 104, 0.3);
+}
+
+/* Ornate divider with centered diamond */
+.genshin-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--genshin-border), transparent);
+}
+
+.genshin-divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--genshin-gold);
+  box-shadow: 0 0 8px rgba(244, 205, 104, 0.6);
+}
+
+/* Frosted gilded navbar */
+.genshin-nav {
+  background: var(--theme-overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--genshin-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+}
+
+@keyframes textFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: textFloat 6s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 3.5s ease-in-out infinite;
+}
+
+@keyframes starSpin {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg) scale(1.15); }
+  100% { transform: rotate(180deg); }
+}
+
+.animate-starSpin {
+  animation: starSpin 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  0% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--theme-bg-secondary);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--theme-hover),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+/* ===== Modern motion (lunaris-inspired) ===== */
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 205, 104, 0);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(244, 205, 104, 0.45);
+    filter: brightness(1.15);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Animated gold sweep over gradient text (headings) */
+@keyframes goldSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--genshin-gold) 20%,
+    #fff3cd 40%,
+    var(--genshin-gold) 60%,
+    #b07d1f 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSweep 5s linear infinite;
+}
+
+/* Hover lift + gold glow for cards */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--genshin-accent);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 24px rgba(244, 205, 104, 0.16);
+}
+
+/* Shimmer sweep that runs once across an image on hover */
+@keyframes sweepOnHover {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(130%) skewX(-18deg); }
+}
+
+.img-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: 0;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.group\/shimmer:hover .img-shimmer::after,
+.group:hover .img-shimmer::after {
+  animation: sweepOnHover 0.9s ease;
+}
+
+/* Slow drifting float for background ornaments */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+.animate-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
+/* ===== Custom scrollbars (Genshin gold, never the default look) ===== */
+html,
+body,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--genshin-accent) transparent;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--genshin-gold), var(--genshin-accent));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--genshin-gold);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Scroll container that must keep the themed thin scrollbar even when the
+   page-level `scrollbar-width: none` would hide it (dropdowns, banner rows). */
+.genshin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--genshin-accent) transparent;
+}
+
+.genshin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.genshin-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--genshin-gold), var(--genshin-accent));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+.genshin-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--genshin-gold);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ===== Modern UX polish ===== */
+
+/* Gold text selection */
+::selection {
+  background: var(--genshin-accent);
+  color: var(--background);
+}
+
+/* Visible gold focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--genshin-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle transition for interactive elements site-wide */
+a,
+button,
+[role="option"] {
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s,
+    box-shadow 0.25s, transform 0.15s, opacity 0.25s;
 }

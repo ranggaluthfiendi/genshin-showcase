@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Genshin Impact Damage Calculator & Showcase Lab
 
-## Getting Started
+A modern, high-precision Genshin Impact damage calculator and showcase simulator built with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **High-Precision Damage Engine**: Real boss DEF & RES piecewise curves, KQM formula standard, level scaling, and the 20,000,000 damage cap.
+- **Universal Team & Support Pipeline**: Configure Main DPS + 3 on-field supports + optional bench members with live equipment scoping, Bennett Base ATK scaling, and transferred buff rotation snapshots.
+- **Artifact Set Builder**: Automatic 2pc/4pc optimizer with main stat and substat calculation.
+- **Dynamic Equipment Scoping**: Weapon passives and artifact sets are strictly isolated to their equipped characters.
+- **Multilingual Support**: English and Bahasa Indonesia with seamless live language switching.
+- **Showcase Management**: Save, load, export, and import complete team configurations in JSON format (up to 4 local slots).
+- **Wish Simulator & Birthday Calendar**: Interactive banner rate simulator and character birthday timeline.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## License
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source and intended for educational and personal use. Genshin Impact assets and content are trademarks and copyrights of HoYoverse / COGNOSPHERE PTE. LTD.
