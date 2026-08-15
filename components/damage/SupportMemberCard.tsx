@@ -133,26 +133,74 @@ export function SupportMemberCard({
   // Active support contributions
   const activeBuffs = (memberBuffList || []).filter((b) => !b.locked && b.scope === "team");
 
+/**
+ * Interactive pill toggle for On-field / Off-field support role.
+ * Unified, responsive UI element that replaces redundant static badges & cluttered ON/OFF button groups.
+ */
+function FieldRoleToggle({
+  isOnField,
+  onToggle,
+  size = "sm",
+}: {
+  isOnField: boolean;
+  onToggle?: () => void;
+  size?: "sm" | "md";
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle?.();
+      }}
+      className={`group inline-flex items-center gap-1.5 rounded-full font-bold border transition-all cursor-pointer select-none active:scale-95 shadow-sm shrink-0 ${
+        size === "sm" ? "px-2 py-0.5 text-[9px] sm:text-[10px]" : "px-2.5 py-1 text-[10px] sm:text-xs"
+      } ${
+        isOnField
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50 hover:bg-emerald-500/30 hover:border-emerald-400"
+          : "bg-slate-700/40 text-slate-300 border-slate-600/60 hover:bg-slate-600/50 hover:border-slate-400"
+      }`}
+      title={
+        isOnField
+          ? "Current Role: ON-FIELD Support (Max 3 in team). Click to toggle to Off-field."
+          : "Current Role: OFF-FIELD Support. Click to toggle to On-field."
+      }
+      aria-label={`Current Role: ${isOnField ? "On-field" : "Off-field"}. Click to toggle.`}
+    >
+      <span
+        className={`w-1.5 h-1.5 rounded-full transition-all ${
+          isOnField
+            ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)] animate-pulse"
+            : "bg-slate-400"
+        }`}
+      />
+      <span className="uppercase tracking-wider font-extrabold">
+        {isOnField ? "On-field" : "Off-field"}
+      </span>
+      <span className="text-[9px] opacity-60 group-hover:opacity-100 transition-opacity font-mono">
+        ⇄
+      </span>
+    </button>
+  );
+}
+
   // Empty slot view
   if (!member.charName) {
     const emptySlotLabel = supportSlotIndex < 3
       ? `Support ${supportSlotIndex + 1}`
       : `Optional Support ${supportSlotIndex - 2}`;
     return (
-      <div className="genshin-frame block bg-theme-bg-secondary/40 p-4 border border-dashed border-theme-border hover:border-theme-border-hover transition">
+      <div className="genshin-frame block bg-theme-bg-secondary/40 p-3.5 sm:p-4 border border-dashed border-theme-border hover:border-theme-border-hover transition rounded-xl">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold tracking-wider uppercase text-theme-text-secondary">
               {emptySlotLabel} · {t("support.title")}
             </span>
-            {/* Field type badge for empty slot */}
-            <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border tracking-wider uppercase ${
-              isOnField
-                ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40"
-                : "bg-slate-500/15 text-slate-400 border-slate-500/40"
-            }`}>
-              {isOnField ? "On-field" : "Off-field"}
-            </span>
+            {/* Field type toggle for empty slot */}
+            <FieldRoleToggle
+              isOnField={isOnField}
+              onToggle={() => onFieldTypeChange?.(index, isOnField ? "offfield" : "onfield")}
+            />
           </div>
           <button
             type="button"
@@ -247,11 +295,11 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
           borderColor: charRarityTheme.cardBorder,
         }}
       >
-        {/* ROW 1: Header: Avatar + Identity + Rarity + C# + Lv# + Role Badge + Actions */}
-        <div className="flex items-start justify-between gap-2.5 mb-3 min-w-0 flex-wrap sm:flex-nowrap">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+        {/* ROW 1: Header: Avatar + Identity + Meta Chips on Left, Action Buttons on Right */}
+        <div className="flex items-start justify-between gap-2.5 mb-3 min-w-0">
+          <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <div
-              className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg shrink-0 overflow-hidden border p-0.5"
+              className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg shrink-0 overflow-hidden border p-0.5 mt-0.5 sm:mt-0"
               style={{
                 borderColor: charRarityTheme.color,
                 boxShadow: charRarityTheme.glow,
@@ -281,7 +329,7 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
               )}
             </div>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="font-bold text-sm sm:text-base tracking-wide text-theme-text break-words leading-tight" title={member.charName}>
                   {member.charName}
@@ -296,6 +344,10 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
                 >
                   {charRarityTheme.name}
                 </span>
+              </div>
+
+              {/* Sub-row: C#, Level, and Integrated Interactive Role Toggle */}
+              <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
                 {highestCon > 0 ? (
                   <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-genshin-purple/20 text-purple-300 border border-purple-500/40 shrink-0">
                     C{highestCon}
@@ -306,54 +358,16 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
                 <span className="text-[10px] text-theme-text-muted font-medium shrink-0">
                   Lv. {member.level ?? 90}/{getMaxLevelForAscension(member.ascension ?? 6, member.level ?? 90)}
                 </span>
-                {/* Role Badge */}
-                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border tracking-wider uppercase shrink-0 ${
-                  isOnField
-                    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40"
-                    : "bg-slate-500/15 text-slate-400 border-slate-500/40"
-                }`}>
-                  {isOnField ? "ON-FIELD" : "OFF-FIELD"}
-                </span>
+                <FieldRoleToggle
+                  isOnField={isOnField}
+                  onToggle={() => onFieldTypeChange?.(index, isOnField ? "offfield" : "onfield")}
+                />
               </div>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
-            {/* Manual Role Selector */}
-            <div className="flex items-center rounded-md p-0.5 bg-theme-bg border border-theme-border text-[9px] font-bold tracking-wider uppercase shadow-inner">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onFieldTypeChange?.(index, "onfield");
-                }}
-                className={`px-1.5 py-0.5 rounded transition cursor-pointer ${
-                  isOnField
-                    ? "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm"
-                    : "text-theme-text-muted hover:text-theme-text"
-                }`}
-                title="Set support as ON-FIELD (Max 3 in team)"
-              >
-                ON
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onFieldTypeChange?.(index, "offfield");
-                }}
-                className={`px-1.5 py-0.5 rounded transition cursor-pointer ${
-                  !isOnField
-                    ? "bg-slate-600/35 text-slate-200 border border-slate-500/50 shadow-sm"
-                    : "text-theme-text-muted hover:text-theme-text"
-                }`}
-                title="Set support as OFF-FIELD"
-              >
-                OFF
-              </button>
-            </div>
-
+          {/* Action Buttons (Right side - responsive & uncluttered) */}
+          <div className="flex items-center gap-1.5 shrink-0 self-start sm:self-center">
             {onSetAsDps && (
               <button
                 type="button"
@@ -366,7 +380,7 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
                 aria-label="Promote to Main DPS"
               >
                 <CrownIcon className="w-3 h-3 text-genshin-accent" />
-                <span>DPS</span>
+                <span className="hidden xs:inline sm:inline">DPS</span>
               </button>
             )}
 
@@ -490,17 +504,17 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
   // EXPANDED FULL CONFIGURATION VIEW
   return (
     <div
-      className="genshin-frame block p-3.5 sm:p-5 border transition min-w-0 w-full"
+      className="genshin-frame block p-3.5 sm:p-5 border transition min-w-0 w-full rounded-xl"
       style={{
         backgroundColor: "rgba(22, 25, 32, 0.85)",
         borderColor: charRarityTheme.cardBorder,
       }}
     >
       {/* Header bar with character info + Done/Collapse button */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-theme-border min-w-0">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-start sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-theme-border min-w-0 flex-wrap sm:flex-nowrap">
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
           <div
-            className="w-8 h-8 rounded shrink-0 overflow-hidden border p-0.5"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg shrink-0 overflow-hidden border p-0.5 mt-0.5 sm:mt-0"
             style={{
               borderColor: charRarityTheme.color,
               backgroundColor: charRarityTheme.bg,
@@ -514,12 +528,12 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
                 className="w-full h-full object-cover rounded"
               />
             ) : (
-              <span className="font-bold text-xs">{member.charName[0]}</span>
+              <span className="font-bold text-xs flex items-center justify-center h-full text-genshin-gold">{member.charName[0]}</span>
             )}
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-theme-text">
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-bold text-sm sm:text-base text-theme-text">
                 {member.charName}
               </span>
               {member.element && (
@@ -542,53 +556,19 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
               <span className="text-[10px] text-theme-text-muted">
                 {supportSlotIndex < 3 ? `Support ${supportSlotIndex + 1}` : `Optional Support ${supportSlotIndex - 2}`}
               </span>
-              {/* Role Badge */}
-              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border tracking-wider uppercase ${
-                isOnField
-                  ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40"
-                  : "bg-slate-500/15 text-slate-400 border-slate-500/40"
-              }`}>
-                {isOnField ? "ON-FIELD SUPPORT" : "OFF-FIELD SUPPORT"}
-              </span>
+            </div>
+
+            {/* Sub-row with Field Role Toggle */}
+            <div className="flex items-center gap-2 flex-wrap pt-0.5">
+              <FieldRoleToggle
+                isOnField={isOnField}
+                onToggle={() => onFieldTypeChange?.(index, isOnField ? "offfield" : "onfield")}
+              />
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Manual Role Selector */}
-          <div className="flex items-center rounded-md p-0.5 bg-theme-bg border border-theme-border text-[9px] font-bold tracking-wider uppercase shadow-inner">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onFieldTypeChange?.(index, "onfield");
-              }}
-              className={`px-2 py-0.5 rounded transition cursor-pointer ${
-                isOnField
-                  ? "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm"
-                  : "text-theme-text-muted hover:text-theme-text"
-              }`}
-              title="Set support as ON-FIELD (Max 3 in team)"
-            >
-              ON-FIELD
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onFieldTypeChange?.(index, "offfield");
-              }}
-              className={`px-2 py-0.5 rounded transition cursor-pointer ${
-                !isOnField
-                  ? "bg-slate-600/35 text-slate-200 border border-slate-500/50 shadow-sm"
-                  : "text-theme-text-muted hover:text-theme-text"
-              }`}
-              title="Set support as OFF-FIELD"
-            >
-              OFF-FIELD
-            </button>
-          </div>
-
+        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
           {onSetAsDps && (
             <button
               type="button"
@@ -601,7 +581,7 @@ function formatWeaponSecondaryStat(statName?: string, statValue?: number): strin
               aria-label="Set as Main DPS"
             >
               <CrownIcon className="w-3.5 h-3.5" />
-              <span>Set as DPS</span>
+              <span className="hidden xs:inline sm:inline">Set as DPS</span>
             </button>
           )}
 

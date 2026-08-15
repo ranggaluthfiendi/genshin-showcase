@@ -1914,11 +1914,15 @@ export default function ShowcaseTab() {
 
       {/* ===== MAIN DPS ===== */}
       <Panel delay={40}>
-        <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center gap-3 mb-5 flex-wrap">
           <SectionTitle accent={ACCENTS.gold}>Main DPS</SectionTitle>
           {/* DPS is always on-field by definition */}
-          <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded border tracking-wider uppercase bg-emerald-500/15 text-emerald-400 border-emerald-500/40 shrink-0">
-            On-field
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold border tracking-wider uppercase bg-emerald-500/15 text-emerald-300 border-emerald-500/40 shrink-0 shadow-sm"
+            title="DPS is always active on the field by definition"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)] animate-pulse" />
+            <span>On-field (DPS)</span>
           </span>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start mb-6">
@@ -2810,20 +2814,22 @@ export default function ShowcaseTab() {
         </p>
 
         {/* ===== PARTY ROLE OVERVIEW & TOOLBAR ===== */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border border-theme-border bg-theme-bg/85 mb-5 shadow-sm">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs font-bold shadow-sm">
-              <span className="uppercase tracking-wider">ON-FIELD PARTY:</span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border border-theme-border bg-theme-bg/85 mb-5 shadow-sm">
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs font-bold shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+              <span className="uppercase tracking-wider">ON-FIELD:</span>
               <span className="tabular-nums font-extrabold text-sm text-emerald-200">
                 {(mainChar ? 1 : 0) + getOnFieldSupportCount(effectiveMembers)} / 4
               </span>
-              <span className="text-[10px] text-emerald-400/85 font-medium">
+              <span className="text-[10px] text-emerald-400/85 font-medium hidden xs:inline sm:inline">
                 (1 DPS + {getOnFieldSupportCount(effectiveMembers)}/3 Supports)
               </span>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-500/40 bg-slate-500/15 text-slate-300 text-xs font-bold shadow-sm">
-              <span className="uppercase tracking-wider">OFF-FIELD SUPPORTS:</span>
+            <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-500/40 bg-slate-500/15 text-slate-300 text-xs font-bold shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+              <span className="uppercase tracking-wider">OFF-FIELD:</span>
               <span className="tabular-nums font-extrabold text-sm text-slate-100">
                 {effectiveMembers.filter(
                   (m, i) => m.charName && getFieldType("support", i, m.fieldType) === "offfield"
@@ -2836,7 +2842,7 @@ export default function ShowcaseTab() {
             <button
               type="button"
               onClick={clearAllMembers}
-              className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider uppercase border border-theme-border text-theme-text-muted hover:text-theme-text hover:border-theme-border-hover rounded transition cursor-pointer"
+              className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider uppercase border border-theme-border text-theme-text-muted hover:text-theme-text hover:border-theme-border-hover rounded-lg transition cursor-pointer"
             >
               Clear All Supports
             </button>
@@ -2844,7 +2850,7 @@ export default function ShowcaseTab() {
               type="button"
               onClick={removeOptionalMembers}
               disabled={members.length <= 3}
-              className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider uppercase border border-theme-border text-theme-text-muted hover:text-theme-text hover:border-theme-border-hover rounded transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-2.5 py-1.5 text-[10px] font-bold tracking-wider uppercase border border-theme-border text-theme-text-muted hover:text-theme-text hover:border-theme-border-hover rounded-lg transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Remove Optional Slots
             </button>
